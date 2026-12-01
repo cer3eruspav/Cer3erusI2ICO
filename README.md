@@ -1,24 +1,27 @@
 # Image to ICO Converter
 
-A minimalist, high-speed drag-and-drop Windows icon converter. Part of the **DAD (Drag and Drop)** tool suite by **CER3ERUS TECH**.
+A Windows utility for converting supported single-frame images into multi-resolution `.ico` files. It is part of the **DAD (Drag and Drop)** tool series by **CER3ERUS TECH**.
 
-Easily convert any image (`.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.tiff`) into a multi-resolution Windows icon (`.ico`) file by dropping it directly onto the shortcut or batch script.
+Convert supported images (`.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.tiff`, `.jfif`, `.gif`, `.avif`, `.heic`, `.jxl`, `.svg`, `.tga`, `.psd`, `.dds`, or extensionless image files) by dropping them onto the program shortcut or batch script.
 
 ---
 
 ## Features
 
-- **Drag & Drop Simplicity**: Drag one or multiple image files and drop them onto `Cer3erusI2ICO.bat` or its desktop shortcut.
-- **Multi-Resolution Icon**: Generates a Windows `.ico` with standard sizes up to `256x256`. Pillow uses high-quality Lanczos resampling for smaller sizes; sizes larger than the source image are not added:
+- **Batch processing**: Drag and drop one or more supported images onto `Cer3erusI2ICO.bat` or its shortcut.
+- **ImageMagick CLI Engine (`magick`)**: Uses **ImageMagick 7 Q16-HDRI** for image processing, EXIF orientation, broad format support, and Lanczos downsampling.
+- **Portable ImageMagick setup**: Detects an existing `magick` installation. If none is available, `magick_engine.py` downloads and extracts **ImageMagick Portable Q16-HDRI** into `_tools/ImageMagick/` on first launch; this does not require an Administrator prompt.
+- **Pillow fallback**: If ImageMagick cannot be set up, the program uses `Pillow` where the input format is supported.
+- **Multi-Resolution Icon (No Upscaling)**: Generates a Windows `.ico` with standard sizes up to `256x256` without upscaling smaller sources:
   - `256x256` (High-DPI / Large Icons)
   - `128x128`
   - `64x64`
   - `48x48` (Windows Desktop standard)
   - `32x32` (File Explorer standard)
   - `16x16` (Taskbar / Title bar standard)
-- **Transparency Preservation**: Automatically converts to `RGBA` to preserve full alpha channel transparency.
+- **Transparency Preservation**: Retains full alpha channel transparency and centers non-square images on a transparent canvas.
 - **Duplicate-Safe Output Names**: Never replaces an existing output file. If `photo.ico` already exists, the next result is saved as `photo (1).ico`, then `photo (2).ico`, and so on.
-- **Verified Source Cleanup**: Deletes the original only after the output file is found and verified as a readable `.ico`. If verification fails, the original is kept. Back it up first if you need to keep it regardless.
+- **Verified source cleanup**: Removes a single-frame source only after the output is verified by `magick identify` and `Pillow`. Animated or multi-page images are skipped because one `.ico` cannot preserve all their frames or pages.
 - **Batch Processing**: Supports dragging and converting multiple files simultaneously.
 
 ---
@@ -27,36 +30,36 @@ Easily convert any image (`.png`, `.jpg`, `.jpeg`, `.webp`, `.bmp`, `.tiff`) int
 
 - **Operating System**: Windows 10 / Windows 11
 - **Python**: Python 3.10+
-- **Library**: `Pillow`
-
-Install dependency:
-```powershell
-pip install -r requirements.txt
-```
+- **CLI Engine**: **ImageMagick CLI (`magick`)** — detected automatically if installed, or auto-downloaded as Portable Q16-HDRI on first run
+- **Library**: `Pillow` (installed automatically if missing)
+- **Internet connection**: Required on first launch if ImageMagick Portable or a Python dependency needs to be downloaded
 
 ---
 
-## Setup
+## Setup and use
 
-1. Keep the downloaded program files together in the folder where you want to use the converter.
-2. Double-click `Shortcut Creator for Distribution.vbs`. It creates `Cer3erusI2ICO.lnk` beside the launcher and applies the included `.ico` file.
-3. Copy `Cer3erusI2ICO.lnk` to your Desktop if you want a convenient drop target. If you move the program folder, run the shortcut creator again and replace any old shortcut.
+1. Extract the complete program folder to a writable location and keep its files together.
+2. Run `Shortcut Creator for Distribution.vbs` to create `Cer3erusI2ICO.lnk`, then copy that shortcut into the folder containing the images.
+3. Drag one or more supported images onto `Cer3erusI2ICO.lnk`. You can also drop them directly onto `Cer3erusI2ICO.bat`.
+4. On first launch, missing Python packages are installed and ImageMagick Portable is downloaded if no usable ImageMagick installation is found. This setup requires an internet connection when those files are missing.
+5. The `.ico` files are saved beside their source images. Existing files are not overwritten; a numbered name is used. A source image is deleted only after its output passes verification.
 
-## How to Use
-
-1. Drag and drop one or more supported image files onto `Cer3erusI2ICO.lnk` or `Cer3erusI2ICO.bat`.
-2. The `.ico` file will be generated in the same directory as the original image.
-3. If an output with that name already exists, a numbered filename is used. The source image is removed only after the new `.ico` is found and verified as readable.
-
-> **Image quality:** The converter preserves transparency and uses Lanczos resampling when creating smaller icon sizes. Converting between formats or reducing image dimensions can change pixel values and cannot restore detail that was absent from the source.
+> **Image handling:** The converter creates icon sizes no larger than the source dimensions and uses Lanczos filtering when resizing. Animated and multi-page inputs are not converted.
 
 ---
----
+
+## Switch to Thai
+
+To switch to Thai, copy the files inside `ThaiVersion` into the program folder and overwrite matching files. The language files use the same conversion engine and processing behavior; only user-facing messages change. The existing shortcut continues to work because it targets the root launcher.
 
 ## Author & Organization
 
 - **Organization**: CER3ERUS TECH
 - **Project**: DAD (Drag and Drop Tool Suite)
+
+## Contact
+
+For project questions, contact [cer3eruspav@gmail.com](mailto:cer3eruspav@gmail.com).
 
 ## Voluntary Support
 

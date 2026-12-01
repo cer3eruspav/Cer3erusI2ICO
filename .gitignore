@@ -3,8 +3,8 @@ __pycache__/
 *$py.class
 .venv/
 *.lnk
-ThaiVersion/
 venv/
+_tools/
 
 # Ignore test image outputs
 *.ico

@@ -11,7 +11,7 @@ echo --------------------------------------------------
 echo  Icon conversion completed! Closing window...
 echo --------------------------------------------------
 
-for /L %%i in (10,-1,1) do (
+for /L %%i in (3,-1,1) do (
     <nul set /p "=  ^> Closing in %%i seconds...   "
     timeout /t 1 /nobreak >nul
 )
